@@ -1,59 +1,80 @@
 # 📦 Catálogo de Produtos
 
-Uma aplicação desktop robusta e interativa desenvolvida em C# (Windows Forms) para o gerenciamento de um catálogo de produtos. Este projeto foi construído com forte ênfase em **Programação Orientada a Eventos**, componentização de layout dinâmico e separação de responsabilidades.
+Aplicação desktop em **C#** com **Windows Forms** para cadastrar e pesquisar produtos, com controle de estoque, imagem e preço promocional.
 
-O projeto documenta a evolução da interface gráfica através de diferentes etapas (separadas por pastas), culminando em uma versão final altamente interativa e validada.
+O foco do projeto é a **programação orientada a eventos** e a montagem da interface por código. O repositório guarda duas etapas do desenvolvimento, para mostrar a evolução da tela.
+
+---
 
 ## ✨ Funcionalidades
 
-* **Gestão de Produtos (CRUD):** Cadastro completo com validação rigorosa de campos (prevenção de campos vazios, tratamento de decimais com vírgula e validação de preços negativos).
-* **Pesquisa Dinâmica e em Tempo Real:** Filtros aplicados instantaneamente a cada tecla digitada (usando eventos `TextChanged` e `SelectedIndexChanged`), permitindo busca combinada por nome, código, categoria e disponibilidade de estoque.
-* **Feedback Visual Inteligente:** Formatação condicional da grade de dados (`DataGridView`) que destaca visualmente produtos com estoque crítico (amarelo) ou zerado (vermelho).
-* **Gestão de Imagens:** Upload de fotos nativo (via `OpenFileDialog`) garantindo a preservação da proporção original das imagens (sem distorção) e funcionalidade para remoção rápida.
-* **Cálculo de Promoções Dinâmico:** Regra de negócio integrada que permite habilitar descontos percentuais interativos. O preço final é projetado na tela durante a digitação e calculado sob demanda através de Propriedades Computadas, garantindo integridade dos dados.
+* **Cadastro de produtos:** Incluir, editar e excluir, com código único, nome, categoria, preço, estoque, data e situação.
+* **Pesquisa em tempo real:** A lista é filtrada a cada tecla, por nome ou código, categoria e disponibilidade em estoque.
+* **Alerta de estoque por cor:** A linha fica amarela com até 5 unidades e vermelha com estoque zerado.
+* **Imagem do produto:** Escolha de um arquivo PNG ou JPG, exibido sem distorção.
+* **Preço promocional:** Desconto de 1% a 70%, com o preço final calculado durante a digitação.
+* **Validação dos campos:** O sistema recusa nome curto, código vazio ou repetido e preço negativo ou com ponto no lugar da vírgula.
 
-## 🚀 Tecnologias e Conceitos Utilizados
+---
 
-**Linguagem & Framework:**
-* C#
-* .NET 8.0 (Windows Forms / WinForms)
+## 🪜 Etapas do projeto
 
-**Engenharia de Software & Boas Práticas:**
-* **Programação Orientada a Eventos:** Manipulação avançada de eventos de UI (`CellFormatting`, `CellClick`, `CheckedChanged`, manipuladores via *Expressões Lambda*) para criar uma interface ágil e responsiva.
-* **Arquitetura de Layout Responsivo:** Uso extensivo de `TableLayoutPanel` e `FlowLayoutPanel`, combinados com propriedades de `Anchor` e `Dock`, dispensando o posicionamento absoluto e garantindo que a tela se adapte a diferentes resoluções.
-* **Separação de Interface e Lógica (Partial Classes):**
-  * `CadastroForm.Layout.cs`: Arquivo dedicado exclusivamente à montagem visual e estilização via código.
-  * `CadastroForm.cs`: Arquivo focado nas regras de negócio e manipulação de eventos.
-* **Single Source of Truth (Fonte Única da Verdade):** Uso de Propriedade Computada (`PrecoFinal`) na classe modelo, evitando redundância de dados em memória e garantindo cálculos consistentes em toda a aplicação.
+| Pasta | O que tem |
+|---|---|
+| `Parte 1` | Cadastro completo e pesquisa pelos botões de pesquisar e de limpar filtros |
+| `Parte 3` | Versão final, com pesquisa em tempo real, cores por estoque, imagem e promoção |
 
-## ⚙️ Como Executar o Projeto
+---
 
-Como a aplicação foi desenvolvida em .NET, é necessário ter o [SDK do .NET 8.0](https://dotnet.microsoft.com/pt-br/download) (ou superior) instalado em sua máquina.
+## 🧱 Conceitos aplicados
 
-1. **Clone este repositório:**
+* **Eventos:** `TextChanged` e `SelectedIndexChanged` disparam a pesquisa, `CellFormatting` pinta as linhas da grade e `CheckedChanged` liga o campo de desconto.
+* **Layout que acompanha a janela:** `TableLayoutPanel` e `FlowLayoutPanel`, com `Dock` e `Anchor`, substituem as posições fixas.
+* **Classe parcial:** `CadastroForm.Layout.cs` monta a tela, e `CadastroForm.cs` cuida dos eventos e das regras.
+* **Propriedade calculada:** `PrecoFinal`, na classe `Produto`, calcula o desconto na hora, sem guardar um valor repetido.
+* **Lista ligada à tela:** A `BindingList<Produto>` alimenta a grade de produtos.
+
+---
+
+## 🛠️ Tecnologias
+
+* **C#** com **.NET 8** (`net8.0-windows`)
+* **Windows Forms**
+
+---
+
+## 🚀 Como executar
+
+Pré-requisitos: Windows e [SDK do .NET 8](https://dotnet.microsoft.com/pt-br/download) ou superior.
+
+1. Clone o repositório:
    ```bash
-   git clone https://github.com/valdirneto34/CatalogoProdutos.git
-   cd CatalogoProdutos
+   git clone https://github.com/valdirneto34/CatalogoProdutos-WinForms.git
+   cd CatalogoProdutos-WinForms
    ```
-
-2. **Navegue até a versão desejada:**
-   O projeto está dividido em etapas de evolução. Para testar a versão final (mais completa), entre na pasta correspondente no terminal:
+2. Entre na pasta da versão final:
    ```bash
    cd "Parte 3"
    ```
-
-3. **Compile e execute a aplicação:**
-   Dentro da pasta escolhida (onde está o arquivo `.csproj`), execute:
+3. Execute a aplicação:
    ```bash
    dotnet run
    ```
 
-## 📁 Estrutura do Projeto
+> ⚠️ **Atenção:** os produtos ficam apenas em memória. Ao fechar o programa, os cadastros são perdidos.
 
-* `Program.cs`: Ponto de entrada da aplicação, responsável por inicializar o formulário principal.
-* `Produto.cs`: Entidade de domínio do sistema. Guarda as propriedades de cada item e contém a inteligência de cálculo de descontos.
-* `CadastroForm.Layout.cs`: Parte da classe principal que orquestra a criação, personalização e injeção de todos os controles visuais na tela.
-* `CadastroForm.cs`: Parte da classe principal que concentra as coleções de dados (`BindingList<Produto>`), os gatilhos dos botões e as validações do sistema.
+---
+
+## 📁 Estrutura do projeto
+
+As duas pastas têm os mesmos arquivos:
+
+* `Program.cs`: Ponto de entrada, que abre o formulário principal.
+* `Produto.cs`: Dados do produto e, na `Parte 3`, o cálculo do preço final.
+* `CadastroForm.Layout.cs`: Criação e posição dos controles da tela.
+* `CadastroForm.cs`: Eventos, pesquisa, validações e cadastro.
+
+---
 
 ## 👨‍💻 Autores
 
